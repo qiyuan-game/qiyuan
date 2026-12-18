@@ -1,0 +1,18 @@
+name: add-wasm
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download wasm and commit
+        run: |
+          curl -L -o index.wasm https://github.com/qiyuan-game/qiyuan/releases/download/v1/index.wasm
+          ls -l index.wasm
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.wasm
+          git commit -m "Add index.wasm"
+          git push
